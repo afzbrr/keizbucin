@@ -5,6 +5,7 @@ import {
   Film,
   Heart,
   Home,
+  Lock,
   LogOut,
   MessageCircle,
   Music2,
@@ -305,7 +306,27 @@ function pathFromSection(section: AppSection): string {
   }
 }
 
+const WEB_LOCKED_BY_FAIZ = true;
+
 export default function App() {
+  if (WEB_LOCKED_BY_FAIZ) {
+    return (
+      <main className="paper-texture fixed inset-0 z-[9999] flex min-h-dvh w-full select-none items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFF2F7] to-[#FFE4EF] p-6 text-[#2D0A1E] pointer-events-none">
+        <div className="keiz-sticker-card flex w-full max-w-[360px] flex-col items-center justify-center gap-3.5 rounded-3xl border border-[#FFD6E7] bg-white px-6 py-9 text-center shadow-[0_12px_32px_rgba(255,46,126,0.16)]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#FFD6E7] bg-[#FFE3EE] text-[#FF2E7E] shadow-xs">
+            <Lock className="h-7 w-7" />
+          </div>
+          <h1 className="font-display text-[20px] font-extrabold tracking-wide text-[#2D0A1E]">
+            WEB DITUTUP OLEH FAIZ
+          </h1>
+        </div>
+      </main>
+    );
+  }
+  return <UnlockedApp />;
+}
+
+function UnlockedApp() {
   const [supabaseReady, setSupabaseReady] = useState<boolean>(() =>
     isSupabaseConfigured()
   );
