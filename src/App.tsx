@@ -5,6 +5,7 @@ import {
   Film,
   Heart,
   Home,
+  Lock,
   LogOut,
   MessageCircle,
   Music2,
@@ -305,7 +306,30 @@ function pathFromSection(section: AppSection): string {
   }
 }
 
+const SITE_LOCKED = true;
+
 export default function App() {
+  if (SITE_LOCKED) {
+    return (
+      <main
+        aria-live="polite"
+        className="fixed inset-0 z-[9999] flex h-dvh w-full select-none flex-col items-center justify-center overflow-hidden bg-[#12070D] px-6 text-center text-white"
+      >
+        <div className="flex max-w-md flex-col items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.04] px-7 py-9 shadow-2xl">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-rose-300">
+            <Lock className="h-7 w-7" />
+          </div>
+          <h1 className="font-display text-xl font-extrabold leading-snug tracking-wide text-white sm:text-2xl">
+            WEB DITUTUP OLEH FAIZ KARNA GA BERGUNA
+          </h1>
+        </div>
+      </main>
+    );
+  }
+  return <AppContent />;
+}
+
+function AppContent() {
   const [supabaseReady, setSupabaseReady] = useState<boolean>(() =>
     isSupabaseConfigured()
   );
@@ -1217,7 +1241,7 @@ export default function App() {
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') openSection('profil');
                     }}
-                    className="keiz-sticker-card menu-card-bucin relative flex -rotate-[0.8deg] items-center gap-4 bg-white p-4 pt-5 cursor-pointer"
+                    className="keiz-sticker-card menu-card-bucin relative flex -rotate-[0.8deg] items-center gap-4 overflow-visible bg-white p-4 pt-5 cursor-pointer"
                   >
                     <div className="washi-tape absolute left-1/2 -top-2.5 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-sm" />
 
@@ -1235,7 +1259,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={(e) => handleAvatarTap(currentUser, e)}
-                      className={`relative shrink-0 cursor-pointer focus:outline-none ${
+                      className={`relative z-10 shrink-0 cursor-pointer focus:outline-none ${
                         (isFaiz ? faizJump : kenatJump)
                           ? 'animate-avatar-jump'
                           : 'animate-dance-wobble'
@@ -1244,8 +1268,11 @@ export default function App() {
                       <img
                         src={isFaiz ? profile.faizPhoto : profile.kenatPhoto}
                         alt={isFaiz ? profile.faizName : profile.kenatName}
-                        className={`h-[64px] w-[64px] rounded-full border-4 bg-white object-cover shadow-md ${
-                          isFaiz ? 'border-[#3B82F6]' : 'border-[#FF4D8D]'
+                        referrerPolicy="no-referrer"
+                        className={`h-16 w-16 rounded-full border-4 bg-white object-cover shadow-md ${
+                          isFaiz
+                            ? 'border-[#3B82F6] ring-4 ring-[#3B82F6]/25'
+                            : 'border-[#FF4D8D] ring-4 ring-[#FF4D8D]/25'
                         }`}
                       />
                     </button>

@@ -803,19 +803,24 @@ export const ProfilView: React.FC<ProfilViewProps> = ({
               }}
               aria-label={`Lihat profil ${myName} (Aku)`}
               aria-pressed={isViewingSelf}
-              className="btn-bucin relative cursor-pointer transition-all"
+              className="btn-bucin relative z-20 cursor-pointer transition-all"
             >
               <img
                 src={myPhoto}
                 alt={myName}
-                className={`rounded-full bg-white object-cover transition-all ${
+                referrerPolicy="no-referrer"
+                className={`rounded-full bg-white object-cover shadow-md transition-all ${
                   isViewingSelf
-                    ? 'h-[88px] w-[88px] border-4 border-[#3B82F6] ring-4 ring-[#3B82F6]/30 shadow-lg opacity-100'
-                    : 'h-[64px] w-[64px] border-[3px] border-[#E5D3DC] shadow-sm opacity-60 hover:opacity-85'
+                    ? `h-[84px] w-[84px] border-4 ${
+                        isFaiz
+                          ? 'border-[#3B82F6] ring-4 ring-[#3B82F6]/25'
+                          : 'border-[#FF4D8D] ring-4 ring-[#FF4D8D]/25'
+                      }`
+                    : 'h-[60px] w-[60px] border-[3px] border-[#E5D3DC] opacity-60 hover:opacity-85'
                 }`}
               />
               <span
-                className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-white px-2.5 py-0.5 text-[9px] font-extrabold shadow transition-colors ${
+                className={`absolute -bottom-2.5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-white px-2.5 py-0.5 text-[9px] font-extrabold shadow transition-colors ${
                   isViewingSelf
                     ? 'bg-[#2563EB] text-white'
                     : 'bg-[#9A7A8A] text-white/85'
@@ -825,7 +830,7 @@ export const ProfilView: React.FC<ProfilViewProps> = ({
               </span>
               {isViewingSelf && (
                 <span
-                  className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#2D0A1E] text-white shadow-md"
+                  className="absolute bottom-0 right-0 z-30 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#2D0A1E] text-white shadow-md"
                   aria-hidden="true"
                 >
                   <Camera className="h-3.5 w-3.5" />
@@ -839,19 +844,24 @@ export const ProfilView: React.FC<ProfilViewProps> = ({
               onClick={() => handleSwitchProfile(partnerRole)}
               aria-label={`Lihat profil ${partnerName} (Pasangan)`}
               aria-pressed={!isViewingSelf}
-              className="btn-bucin relative pb-0.5 cursor-pointer transition-all"
+              className="btn-bucin relative z-20 pb-0.5 cursor-pointer transition-all"
             >
               <img
                 src={partnerPhoto}
                 alt={partnerName}
-                className={`rounded-full bg-white object-cover transition-all ${
+                referrerPolicy="no-referrer"
+                className={`rounded-full bg-white object-cover shadow-md transition-all ${
                   !isViewingSelf
-                    ? 'h-[88px] w-[88px] border-4 border-[#3B82F6] ring-4 ring-[#3B82F6]/30 shadow-lg opacity-100'
-                    : 'h-[58px] w-[58px] border-[3px] border-[#E5D3DC] shadow-sm opacity-60 hover:opacity-85'
+                    ? `h-[84px] w-[84px] border-4 ${
+                        partnerRole === 'faiz'
+                          ? 'border-[#3B82F6] ring-4 ring-[#3B82F6]/25'
+                          : 'border-[#FF4D8D] ring-4 ring-[#FF4D8D]/25'
+                      }`
+                    : 'h-[56px] w-[56px] border-[3px] border-[#E5D3DC] opacity-60 hover:opacity-85'
                 }`}
               />
               <span
-                className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-white px-2 py-0.5 text-[8px] font-extrabold shadow transition-colors ${
+                className={`absolute -bottom-2.5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-white px-2 py-0.5 text-[8px] font-extrabold shadow transition-colors ${
                   !isViewingSelf
                     ? 'bg-[#2563EB] text-white'
                     : 'bg-[#9A7A8A] text-white/85'
